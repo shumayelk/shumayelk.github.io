@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Shumayel Khan — TrueNorth AI. AI automation case studies: the Marathon Vanlue website, an AI job-search agent system, recruiter outreach automation, and an MCP server in build." />
+<meta name="description" content="Shumayel Khan — TrueNorth AI. AI automation case studies: a job-search agent system, recruiter outreach automation, and the Marathon Vanlue client website." />
 <link rel="icon" href="data:," />
 <title>Shumayel Khan — TrueNorth AI · AI Automation Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,182 +12,109 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#f7f8f7;
-    --surface:#ffffff;
-    --surface-2:#eef2ef;
-    --ink:#14201a;
-    --muted:#5a6b61;
-    --line:#d9e0da;
-    --accent:#0f6b4f;
-    --accent-ink:#ffffff;
-    --accent-soft:#e0efe8;
-    --amber:#b7791f;
-    --amber-soft:#fdf0d5;
-    --blue:#1d4e89;
-    --blue-soft:#e3ecf7;
-    --violet:#5b4a8a;
-    --violet-soft:#ebe7f5;
-    --header-bg:#10231b;
-    --header-ink:#f2f5f2;
-    --header-muted:#a9bcb1;
-    --radius:18px;
-    --bottom-padding:0px;
+    --bg:#f7f8f7; --surface:#ffffff; --surface-2:#eef2ef; --ink:#14201a; --muted:#5a6b61;
+    --line:#d9e0da; --accent:#0f6b4f; --accent-soft:#e0efe8;
+    --amber:#b7791f; --amber-soft:#fdf0d5; --blue:#1d4e89; --blue-soft:#e3ecf7;
+    --header-bg:#10231b; --header-ink:#f2f5f2; --header-muted:#a9bcb1; --radius:18px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0d1310;
-      --surface:#151d18;
-      --surface-2:#1a241e;
-      --ink:#e9efeb;
-      --muted:#9db0a4;
-      --line:#2a3830;
-      --accent:#3ecf97;
-      --accent-ink:#07130d;
-      --accent-soft:#173528;
-      --amber:#e8b34b;
-      --amber-soft:#332a12;
-      --blue:#7fb0e8;
-      --blue-soft:#16283d;
-      --violet:#b3a3e0;
-      --violet-soft:#241d3d;
-      --header-bg:#0a1a12;
-      --header-ink:#f2f5f2;
-      --header-muted:#9db0a4;
+      --bg:#0d1310; --surface:#151d18; --surface-2:#1a241e; --ink:#e9efeb; --muted:#9db0a4;
+      --line:#2a3830; --accent:#3ecf97; --accent-soft:#173528;
+      --amber:#e8b34b; --amber-soft:#332a12; --blue:#7fb0e8; --blue-soft:#16283d;
+      --header-bg:#0a1a12; --header-muted:#9db0a4;
     }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
-  body{
-    margin:0;
-    font-family:"Public Sans", system-ui, -apple-system, Segoe UI, sans-serif;
-    background:var(--bg);
-    color:var(--ink);
-    line-height:1.6;
-    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
-  }
+  body{margin:0;font-family:"Public Sans",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
   a{color:var(--accent)}
-  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
-  /* ---------- Header / hero ---------- */
   header{background:var(--header-bg);color:var(--header-ink)}
-  .topnav{
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:18px 0 0;flex-wrap:wrap;
-  }
+  .topnav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 0;flex-wrap:wrap}
   .brand{font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--header-ink);text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
   .brand b{color:#3ecf97;font-weight:500}
   nav.main{display:flex;gap:4px;flex-wrap:wrap}
-  nav.main a{
-    color:var(--header-muted);text-decoration:none;font-size:.92rem;font-weight:600;
-    padding:8px 12px;min-height:36px;display:inline-flex;align-items:center;border-radius:999px;
-  }
+  nav.main a{color:var(--header-muted);text-decoration:none;font-size:.92rem;font-weight:600;padding:8px 12px;min-height:36px;display:inline-flex;align-items:center;border-radius:999px}
   nav.main a:hover{color:var(--header-ink);background:rgba(255,255,255,.08)}
-  .hero{padding:44px 0 52px}
-  .hero h1{
-    font-family:"Newsreader", Georgia, serif;
-    font-size:clamp(2.3rem,6vw,3.9rem);
-    line-height:1.04;font-weight:700;margin:0 0 18px;letter-spacing:-.01em;max-width:16ch;
-  }
+
+  .hero{padding:40px 0 48px;display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center}
+  @media (max-width:760px){ .hero{grid-template-columns:1fr;padding:30px 0 38px} .hero-photo{order:-1;max-width:210px} }
+  .hero h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(2.3rem,6vw,3.7rem);line-height:1.04;font-weight:700;margin:0 0 16px;letter-spacing:-.01em}
   .hero h1 em{font-style:normal;color:#3ecf97}
-  .hero p.lede{font-size:clamp(1.05rem,2.4vw,1.25rem);color:var(--header-muted);max-width:62ch;margin:0 0 28px}
+  .hero p.lede{font-size:clamp(1.03rem,2.3vw,1.2rem);color:var(--header-muted);margin:0 0 26px;max-width:56ch}
   .hero p.lede strong{color:var(--header-ink)}
+  .hero-photo{margin:0}
+  .hero-photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;border:1px solid rgba(255,255,255,.25);display:block}
+  .hero-photo figcaption{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--header-muted);margin-top:10px;letter-spacing:.06em}
   .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;
-    border-radius:999px;font-weight:700;font-size:.98rem;text-decoration:none;border:1px solid transparent;
-  }
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:.98rem;text-decoration:none;border:1px solid transparent}
   .btn-primary{background:#3ecf97;color:#07130d}
   .btn-ghost{background:transparent;color:var(--header-ink);border-color:rgba(255,255,255,.35)}
   .btn-ghost:hover{border-color:#fff}
-  .hero-facts{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);
-    border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;margin-top:40px;
-  }
+  .hero-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;margin-top:38px}
   .hero-facts div{background:var(--header-bg);padding:16px 18px}
   .hero-facts .n{font-family:"Newsreader",Georgia,serif;font-size:1.7rem;font-weight:700;line-height:1.1;display:block}
   .hero-facts .l{font-size:.82rem;color:var(--header-muted);display:block;margin-top:4px;line-height:1.4}
-  @media (max-width:700px){ .hero-facts{grid-template-columns:1fr 1fr} .hero{padding:32px 0 40px} }
+  @media (max-width:700px){ .hero-facts{grid-template-columns:1fr 1fr} }
 
-  /* ---------- Sections ---------- */
-  section{padding:52px 0 8px}
-  .sec-head{margin-bottom:26px;max-width:68ch}
-  .sec-head h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15;margin:0 0 10px}
+  section{padding:50px 0 8px}
+  .sec-head{margin-bottom:24px;max-width:68ch}
+  .sec-head h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15;margin:0 0 8px}
   .sec-head p{color:var(--muted);margin:0;font-size:1.02rem}
 
-  /* ---------- Case studies ---------- */
-  .case{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:28px;margin-bottom:22px;
-  }
+  .case{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-bottom:22px}
   @media (max-width:600px){ .case{padding:20px} }
   .case-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:6px}
   .case-num{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);letter-spacing:.1em}
-  .status{
-    font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-    padding:6px 12px;border-radius:999px;white-space:nowrap;
-  }
+  .status{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;white-space:nowrap}
   .status-live{background:var(--accent-soft);color:var(--accent)}
   .status-running{background:var(--blue-soft);color:var(--blue)}
-  .status-building{background:var(--amber-soft);color:var(--amber)}
-  .status-learning{background:var(--violet-soft);color:var(--violet)}
   .case h3{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.45rem,3.4vw,1.95rem);line-height:1.2;margin:4px 0 8px}
-  .case .sub{color:var(--muted);margin:0 0 20px;max-width:68ch}
+  .case .sub{color:var(--muted);margin:0 0 18px;max-width:68ch}
   .case .sub a{font-weight:600}
   .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
   @media (max-width:820px){ .cols{grid-template-columns:1fr} }
-  .cols h4{
-    font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
-    margin:0 0 8px;font-weight:700;
-  }
+  .cols h4{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:700}
   .cols p,.cols li{font-size:.96rem}
   .cols p{margin:0}
   .cols ul{margin:0;padding-left:18px}
   .cols li{margin-bottom:6px}
-  .cols li:last-child{margin-bottom:0}
   .result-box{background:var(--surface-2);border-radius:12px;padding:14px 16px}
-  .result-box p{font-size:.94rem}
-  .result-box .big{font-family:"Newsreader",Georgia,serif;font-size:1.35rem;font-weight:700;display:block;line-height:1.25;margin-bottom:4px}
-  .case-link{
-    display:inline-flex;align-items:center;gap:8px;margin-top:20px;min-height:44px;padding:10px 18px;
-    border-radius:999px;border:1.5px solid var(--accent);color:var(--accent);font-weight:700;text-decoration:none;font-size:.95rem;
-  }
+  .result-box p{font-size:.94rem;margin:0}
+  .result-box .big{font-family:"Newsreader",Georgia,serif;font-size:1.3rem;font-weight:700;display:block;line-height:1.25;margin-bottom:4px}
+
+  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+  .stack .stack-label{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+  .stack span{font-weight:600;font-size:.86rem;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:7px 13px;min-height:36px;display:inline-flex;align-items:center}
+  .output{margin-top:16px;background:#0e1a13;color:#dcebe2;border-radius:12px;padding:16px 18px;font-family:"IBM Plex Mono",monospace;font-size:.85rem;line-height:1.9;overflow-x:auto}
+  .output .oh{color:#3ecf97;letter-spacing:.1em;font-size:.75rem;text-transform:uppercase;display:block;margin-bottom:4px}
+  .output b{color:#fff;font-weight:500}
+  .demo{margin-top:16px;border:1.5px dashed var(--line);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:center;color:var(--muted);font-size:.94rem}
+  .demo .play{flex:none;width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1rem}
+  .demo a{font-weight:700}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+  .flow span{font-family:"IBM Plex Mono",monospace;font-size:.8rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;min-height:36px;display:inline-flex;align-items:center}
+  .flow i{font-style:normal;color:var(--muted)}
+  .case-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent);font-weight:700;text-decoration:none;font-size:.95rem}
   .case-link:hover{background:var(--accent-soft)}
 
-  /* workflow strip */
-  .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
-  .flow span{
-    font-family:"IBM Plex Mono",monospace;font-size:.8rem;background:var(--surface-2);
-    border:1px solid var(--line);border-radius:999px;padding:7px 13px;min-height:36px;display:inline-flex;align-items:center;
-  }
-  .flow i{font-style:normal;color:var(--muted)}
-
-  /* ---------- Approach ---------- */
-  .principles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   @media (max-width:700px){ .principles{grid-template-columns:1fr} }
   .principle{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
   .principle h3{margin:0 0 8px;font-size:1.08rem}
   .principle p{margin:0;color:var(--muted);font-size:.96rem}
 
-  /* ---------- Next builds ---------- */
   .next-list{list-style:none;margin:0;padding:0}
-  .next-list li{
-    display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:flex-start;
-  }
+  .next-list li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:flex-start}
   .next-list li:last-child{border-bottom:none}
-  .next-list .tag{
-    font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:500;white-space:nowrap;
-    background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:2px;
-  }
+  .next-list .tag{font-family:"IBM Plex Mono",monospace;font-size:.75rem;white-space:nowrap;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:2px}
   .next-list h3{margin:0 0 4px;font-size:1.05rem}
   .next-list p{margin:0;color:var(--muted);font-size:.95rem;max-width:64ch}
 
-  /* ---------- About / contact ---------- */
-  .about{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;margin-bottom:22px;
-  }
+  .about{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;margin-bottom:22px}
   @media (max-width:760px){ .about{grid-template-columns:1fr;padding:20px} }
   .about h2{font-family:"Newsreader",Georgia,serif;font-size:1.7rem;margin:0 0 12px;line-height:1.2}
   .about p{color:var(--muted);margin:0 0 12px;font-size:.98rem}
@@ -196,10 +123,7 @@
   .about .side h3{margin:0 0 10px;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
   .about .side ul{margin:0;padding-left:18px;font-size:.94rem}
   .about .side li{margin-bottom:6px}
-  .contact-band{
-    background:var(--header-bg);color:var(--header-ink);border-radius:var(--radius);
-    padding:32px 28px;text-align:left;margin:8px 0 0;
-  }
+  .contact-band{background:var(--header-bg);color:var(--header-ink);border-radius:var(--radius);padding:32px 28px;margin:8px 0 0}
   .contact-band h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.5rem,3.6vw,2rem);margin:0 0 10px;line-height:1.2}
   .contact-band p{color:var(--header-muted);margin:0 0 22px;max-width:60ch}
   footer{padding:34px 0 40px;color:var(--muted);font-size:.88rem}
@@ -221,18 +145,26 @@
       </nav>
     </div>
     <div class="hero" id="top">
-      <h1>AI automation, <em>built and proven</em> on real work.</h1>
-      <p class="lede">I'm <strong>Shumayel Khan — Shu</strong>, founder of TrueNorth AI. I build AI-powered solutions for real business problems: websites that search engines and AI assistants can actually find, and agent systems that do repetitive work carefully, with a log to prove it. I work remotely with clients across North America.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#work">See the case studies ↓</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/shumayelk" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+      <div>
+        <h1>AI automation, <em>built and proven</em> on real work.</h1>
+        <p class="lede">I'm <strong>Shumayel Khan — Shu</strong>, founder of TrueNorth AI. I build agent systems that take repetitive work off people's plates — and websites that search engines and AI assistants can actually find. Remote, across North America.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#work">See the case studies ↓</a>
+          <a class="btn btn-ghost" href="Shumayel-Khan-Resume.pdf" download>Download résumé (PDF)</a>
+          <a class="btn btn-ghost" href="mailto:kshumayel@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/shumayelk" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+        <div class="hero-facts" aria-label="Results at a glance, as of December 13, 2026">
+          <div><span class="n">5 / wk</span><span class="l">Interviews per week since my agent system went live — up from one every other week</span></div>
+          <div><span class="n">228</span><span class="l">Applications submitted by the system — 142 in a single week</span></div>
+          <div><span class="n">4</span><span class="l">Interview processes in one week: Kaseya, Code Wiz, Metrie, ButterflyMX</span></div>
+          <div><span class="n">1</span><span class="l">Live client website on its own domain, registered for AI recommendations</span></div>
+        </div>
       </div>
-      <div class="hero-facts" aria-label="Results at a glance, as of December 13, 2026">
-        <div><span class="n">1</span><span class="l">Live client website — Marathon Vanlue, on its own domain</span></div>
-        <div><span class="n">228</span><span class="l">Job applications submitted by my agent system, each one verified &amp; logged</span></div>
-        <div><span class="n">5 / wk</span><span class="l">Interviews per week since the agent system went live — up from one every other week before it</span></div>
-        <div><span class="n">8</span><span class="l">Personalized recruiter invites sent in the outreach system's first runs</span></div>
-      </div>
+      <figure class="hero-photo">
+        <img src="headshot.jpg" alt="Shumayel Khan, founder of TrueNorth AI" />
+        <figcaption>SHUMAYEL KHAN · TORONTO · TRUENORTH AI</figcaption>
+      </figure>
     </div>
   </div>
 </header>
@@ -243,138 +175,128 @@
   <section id="work">
     <div class="sec-head">
       <h2>Case studies</h2>
-      <p>Each project below is real and running — or honestly labelled where it's still being built. Results are stated as they stand on <strong>December 13, 2026</strong>; where the numbers aren't in yet, I say so instead of filling the gap.</p>
+      <p>Three systems, all live. Results as of <strong>December 13, 2026</strong>.</p>
     </div>
 
-    <!-- 01 Marathon -->
+    <!-- 01 Job search agent (flagship) -->
     <article class="case">
       <div class="case-top">
-        <span class="case-num">CASE STUDY — 01 · CLIENT WORK</span>
-        <span class="status status-live">● Live</span>
-      </div>
-      <h3>Marathon Vanlue — a gas station website built to be found by search <em>and</em> AI</h3>
-      <p class="sub">For my dad's Marathon gas station in Vanlue, Ohio — a small-town business that lives on passing traffic and “near me” searches. Live at <a href="https://marathonvanlue.com" target="_blank" rel="noopener">marathonvanlue.com</a>.</p>
-      <div class="cols">
-        <div>
-          <h4>The problem</h4>
-          <p>The station had no website of its own. Anyone searching online found only generic listings pointing back to the national Marathon site — nothing about the station itself, its deals, or why a driver should stop there instead of the next exit.</p>
-        </div>
-        <div>
-          <h4>What I built</h4>
-          <ul>
-            <li>A complete website on the station's own domain, <strong>marathonvanlue.com</strong>, with its fuel, store, and deals front and centre</li>
-            <li>Local SEO throughout, so the station can surface for Vanlue and “gas station near me” searches</li>
-            <li>The business registered so AI assistants like ChatGPT can recommend it when drivers ask where to stop</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Results so far</h4>
-          <div class="result-box">
-            <p><span class="big">Live &amp; discoverable</span>
-            The site is published and the business is set up to appear in AI recommendations. Traffic and results are being monitored now — impressions, clicks, and calls/directions actions — and I'll publish the numbers here once there's a real trend to report, not before.</p>
-          </div>
-        </div>
-      </div>
-      <a class="case-link" href="https://marathonvanlue.com" target="_blank" rel="noopener">Visit marathonvanlue.com ↗</a>
-    </article>
-
-    <!-- 02 Job search agent -->
-    <article class="case">
-      <div class="case-top">
-        <span class="case-num">CASE STUDY — 02 · FLAGSHIP AUTOMATION</span>
+        <span class="case-num">CASE STUDY — 01 · FLAGSHIP AUTOMATION</span>
         <span class="status status-running">● Running daily</span>
       </div>
       <h3>The job-search agent system</h3>
-      <p class="sub">My own job hunt, run as an automation system: an AI agent that finds roles, verifies them, tailors a résumé to each one, submits, and logs everything — around the clock, under strict rules about never inventing an answer.</p>
+      <p class="sub">An AI agent that runs my job search end to end: finds roles, verifies them, tailors a résumé to each, submits, and logs everything — every 3 hours, around the clock.</p>
       <div class="cols">
         <div>
           <h4>The problem</h4>
-          <p>A serious job search means hundreds of postings across LinkedIn, Indeed, and employer boards — each needing a tailored résumé and careful screening answers. Done by hand, that's hours a day, and the tracking falls apart first.</p>
+          <p>A serious search means hundreds of postings, each needing a tailored résumé and careful screening answers. By hand, the tracking falls apart first.</p>
         </div>
         <div>
           <h4>What I built</h4>
           <ul>
-            <li>An agent that runs every 3 hours, around the clock, across job boards</li>
-            <li>Every role verified on the employer's own board before applying; duplicate checks against the full application log</li>
-            <li>A résumé tailored to each posting — its title and emphasis matched to that job</li>
-            <li>Hard rule: if a screening question can't be answered truthfully from known facts, the role is skipped — never guessed</li>
-            <li>A weekly conversion report: applications, interviews, and an original-vs-tailored résumé A/B split</li>
+            <li>Every role verified on the employer's own board; duplicate check against the full log before anything submits</li>
+            <li>A résumé tailored to each posting, plus a weekly conversion report with an original-vs-tailored A/B split</li>
+            <li>Guardrail: a screening question that can't be answered truthfully from known facts gets the role skipped, never guessed</li>
           </ul>
         </div>
         <div>
-          <h4>Results so far</h4>
+          <h4>Results</h4>
           <div class="result-box">
-            <p><span class="big">One interview every other week → five interviews a week</span>
-            Before I built this system, my job search was producing about one interview every other week. As soon as I implemented it, that jumped to five interviews a week. The system has submitted 228 applications in total — 142 in the week of December 7–13 alone — with interview processes at companies including Kaseya, Clear Summit / Code Wiz, Metrie, and ButterflyMX. The résumé A/B test is split 2 original / 2 tailored, so the data — not a hunch — will decide which version leads.</p>
+            <p><span class="big">One interview every other week → five a week</span>
+            228 applications submitted; 142 in the week of Dec 7–13 alone, producing interviews at Kaseya, Clear Summit / Code Wiz, Metrie, and ButterflyMX.</p>
           </div>
         </div>
+      </div>
+      <div class="output" aria-label="Weekly conversion report excerpt, December 7 to 13, 2026">
+        <span class="oh">System output — weekly conversion report · Dec 7–13, 2026</span>
+        Applications submitted&nbsp;&nbsp;<b>142</b> (running total 228)<br/>
+        Interviews&nbsp;&nbsp;<b>4</b> — target 3/week<br/>
+        Résumé A/B&nbsp;&nbsp;<b>2 original / 2 tailored</b><br/>
+        Screening answers invented&nbsp;&nbsp;<b>0</b>
       </div>
       <div class="flow" aria-label="How the job-search agent works">
         <span>Find posting</span><i>→</i><span>Verify on employer's board</span><i>→</i><span>Duplicate check</span><i>→</i><span>Tailor résumé</span><i>→</i><span>Submit</span><i>→</i><span>Log &amp; report weekly</span>
       </div>
+      <div class="stack" aria-label="Tech stack">
+        <span class="stack-label">Stack</span><span>Claude · AI agents</span><span>LinkedIn</span><span>Indeed</span><span>Gmail</span><span>Scheduled automation</span>
+      </div>
+      <div class="demo">
+        <span class="play">▶</span>
+        <span><strong>Demo video coming soon</strong> — a screen walkthrough of a full run, from posting to logged submission, is being recorded now.</span>
+      </div>
     </article>
 
-    <!-- 03 Recruiter outreach -->
+    <!-- 02 Recruiter outreach -->
     <article class="case">
       <div class="case-top">
-        <span class="case-num">CASE STUDY — 03 · AUTOMATION</span>
+        <span class="case-num">CASE STUDY — 02 · AUTOMATION</span>
         <span class="status status-running">● Running</span>
       </div>
-      <h3>Recruiter outreach automation on LinkedIn</h3>
-      <p class="sub">A scheduled system that finds the right recruiters, writes each one a genuinely personalized invitation, and A/B tests which message earns replies.</p>
+      <h3>Recruiter outreach automation</h3>
+      <p class="sub">A scheduled system that finds the right recruiters on LinkedIn and writes each one a genuinely personalized invitation — then A/B tests which message earns replies.</p>
       <div class="cols">
         <div>
           <h4>The problem</h4>
-          <p>Cold outreach works when it's personal — and dies when it's copy-paste. Doing it personally, consistently, four times a day, while also running a job search, doesn't scale by hand.</p>
+          <p>Cold outreach works when it's personal and dies when it's copy-paste. Personal outreach, four times a day, doesn't scale by hand.</p>
         </div>
         <div>
           <h4>What I built</h4>
           <ul>
-            <li>Runs every 6 hours, sending 2 personalized invites per run — always with a note, never a bare request, and no paid InMail</li>
-            <li>Prioritized targeting: life-sciences recruiters first (pitched on my University of Toronto Honours BSc in Neuroscience), then tech/SaaS</li>
-            <li>Two message variants — credentials-led vs. story-led — A/B tested and logged per invite</li>
-            <li>Safety rule built in: stop and report immediately if LinkedIn warns or restricts anything</li>
+            <li>Runs every 6 hours; every invite carries a personal note — never a bare request, no paid InMail</li>
+            <li>Targeting: life-sciences recruiters first (pitched on my U of T Honours BSc in Neuroscience), then tech/SaaS</li>
+            <li>Two message variants — credentials-led vs. story-led — logged per invite; the system stops and reports if LinkedIn ever warns</li>
           </ul>
         </div>
         <div>
-          <h4>Results so far</h4>
+          <h4>Results</h4>
           <div class="result-box">
-            <p><span class="big">8 invites sent, test in progress</span>
-            Launched December 12, 2026. The first 8 personalized invites went to life-sciences and executive-search recruiters in the Toronto area. Replies and acceptances are tracked as they come in — the A/B result will be published here once there's a winner worth claiming.</p>
+            <p><span class="big">Live since Dec 12, 2026</span>
+            The first cohort — Toronto-area life-sciences and executive-search recruiters — is in flight, with replies and acceptances tracked per variant. The A/B winner gets published here when the data lands.</p>
           </div>
         </div>
+      </div>
+      <div class="stack" aria-label="Tech stack">
+        <span class="stack-label">Stack</span><span>LinkedIn</span><span>Claude · AI agents</span><span>A/B testing</span><span>Scheduled automation</span>
+      </div>
+      <div class="demo">
+        <span class="play">▶</span>
+        <span><strong>Demo video coming soon</strong> — a walkthrough of an outreach run, from recruiter selection to sent invite, is being recorded now.</span>
       </div>
     </article>
 
-    <!-- 04 MCP server -->
+    <!-- 03 Marathon -->
     <article class="case">
       <div class="case-top">
-        <span class="case-num">CASE STUDY — 04 · LEARNING PROJECT</span>
-        <span class="status status-learning">◐ In build</span>
+        <span class="case-num">CASE STUDY — 03 · CLIENT WORK</span>
+        <span class="status status-live">● Live</span>
       </div>
-      <h3>An MCP server for the job-search log</h3>
-      <p class="sub">A learning project in Model Context Protocol (MCP) — the standard that lets AI assistants use external tools — built on top of the job-search system above.</p>
+      <h3>Marathon Vanlue — a website built to be found by search <em>and</em> AI</h3>
+      <p class="sub">For my dad's Marathon gas station in Vanlue, Ohio — a small-town business that lives on passing traffic and “near me” searches. Live at <a href="https://marathonvanlue.com" target="_blank" rel="noopener">marathonvanlue.com</a>.</p>
       <div class="cols">
         <div>
           <h4>The problem</h4>
-          <p>My application log holds 228+ submissions, interview outcomes, and the résumé A/B data — but it's a document, not something an AI assistant can query, count, or reason over directly.</p>
+          <p>The station had no website of its own — only generic listings pointing back to the national Marathon site.</p>
         </div>
         <div>
-          <h4>What I'm building</h4>
+          <h4>What I built</h4>
           <ul>
-            <li>A small MCP server that exposes the job log as tools an AI assistant can call</li>
-            <li>Queries like: applications this week, interview conversion by résumé version, what's still pending</li>
-            <li>A deliberate learning build — the point is mastering MCP by shipping something real with it</li>
+            <li>A complete website on the station's own domain, with fuel, store, and deals front and centre</li>
+            <li>Local SEO for Vanlue and “gas station near me” searches</li>
+            <li>The business registered so AI assistants like ChatGPT can recommend it to drivers</li>
           </ul>
         </div>
         <div>
-          <h4>Status</h4>
+          <h4>Results</h4>
           <div class="result-box">
-            <p><span class="big">In build — not shipped yet</span>
-            This one is labelled honestly: it's underway, not a finished product. When it works end-to-end, this section gets the demo details and what it can answer.</p>
+            <p><span class="big">Live &amp; discoverable</span>
+            Published on its own domain and set up for AI recommendations. Traffic monitoring is on — the first numbers get published here once there's a trend worth reporting.</p>
           </div>
         </div>
       </div>
+      <div class="stack" aria-label="Tech stack">
+        <span class="stack-label">Stack</span><span>Website build</span><span>Local SEO</span><span>ChatGPT discoverability</span><span>Google Business Profile</span>
+      </div>
+      <a class="case-link" href="https://marathonvanlue.com" target="_blank" rel="noopener">Visit the live site ↗</a>
     </article>
   </section>
 
@@ -382,24 +304,20 @@
   <section id="approach">
     <div class="sec-head">
       <h2>How I work</h2>
-      <p>The rules below aren't slogans — they're the actual operating rules my systems run under, and they're why a business can trust an agent with real work.</p>
+      <p>The operating rules my systems actually run under.</p>
     </div>
     <div class="principles">
       <div class="principle">
         <h3>Verify at the source</h3>
-        <p>Every job posting is checked on the employer's own board before an application goes in. Every claim in this portfolio is tied to a log or a live site. If I can't verify it, it doesn't ship.</p>
+        <p>Postings are checked on the employer's own board and claims are tied to a log or a live site. If it can't be verified, it doesn't ship.</p>
       </div>
       <div class="principle">
-        <h3>Never invent an answer</h3>
-        <p>If a screening question can't be answered truthfully from known facts, my agent skips the role entirely. Automation that guesses is worse than no automation — especially when it's acting in your name.</p>
+        <h3>Guardrails built in</h3>
+        <p>Agents acting in your name don't get to guess. Unanswerable questions, duplicates, and platform warnings all stop the run instead of forcing it through.</p>
       </div>
       <div class="principle">
-        <h3>Everything is logged</h3>
-        <p>Every application, invite, and outcome goes in a log, and a weekly report turns the log into decisions — like which résumé version is actually earning interviews. No log, no claims.</p>
-      </div>
-      <div class="principle">
-        <h3>Results before claims</h3>
-        <p>Marathon Vanlue's traffic is being monitored, not decorated with invented percentages. I'd rather show you a smaller number I can stand behind than a bigger one I can't.</p>
+        <h3>Logged, then decided</h3>
+        <p>Every action lands in a log, and a weekly report turns the log into decisions — like which résumé version is actually earning interviews.</p>
       </div>
     </div>
   </section>
@@ -408,28 +326,35 @@
   <section id="next">
     <div class="sec-head">
       <h2>Building next</h2>
-      <p>TrueNorth AI is growing from these working systems into automation other small businesses can use. This is the honest roadmap — in build or planned, not sold as finished.</p>
+      <p>What's in build or planned — nothing here is sold as finished.</p>
     </div>
     <ul class="next-list">
       <li>
         <span class="tag">IN BUILD</span>
         <div>
-          <h3>The MCP server, finished and demoed</h3>
-          <p>Completing the job-log MCP server (Case Study 04) — then using the same pattern to connect other business data to AI assistants.</p>
+          <h3>An MCP server for the job-search log</h3>
+          <p>Exposing the application log as tools an AI assistant can query directly — applications this week, conversion by résumé version, what's still pending. A Model Context Protocol build on top of Case Study 01.</p>
+        </div>
+      </li>
+      <li>
+        <span class="tag">IN PRODUCTION</span>
+        <div>
+          <h3>Demo videos for every case study</h3>
+          <p>Screen-recorded walkthroughs of each system running, added to the case studies above as they're filmed.</p>
         </div>
       </li>
       <li>
         <span class="tag">PLANNED</span>
         <div>
           <h3>“Be the business AI recommends” — as a service</h3>
-          <p>Packaging what Marathon Vanlue got — a proper website, local SEO, and registration so ChatGPT and other AI assistants can surface the business — as a repeatable offer for other small businesses.</p>
+          <p>Packaging the Marathon Vanlue play — website, local SEO, AI-assistant registration — as a repeatable offer for other small businesses.</p>
         </div>
       </li>
       <li>
         <span class="tag">PLANNED</span>
         <div>
           <h3>Outreach &amp; follow-up automation for SMBs</h3>
-          <p>The recruiter-outreach pattern — personalized, logged, A/B tested, with human-set guardrails — adapted for small businesses following up with their own leads and customers.</p>
+          <p>The outreach pattern — personalized, logged, A/B tested — adapted for small businesses following up with their own leads and customers.</p>
         </div>
       </li>
     </ul>
@@ -441,15 +366,15 @@
       <div>
         <h2>About Shu</h2>
         <p>I'm Shumayel Khan. I founded TrueNorth AI in September 2026 to build AI-powered solutions for real business problems — starting with the work on this page.</p>
-        <p>My background is the reason these systems are built the way they are: years in business development and sales, order management, and operations — including running operations at a Petro-Canada franchise and coordinating deployments and business accounts at Microserve. I know what repetitive operational work costs, because I've done it.</p>
-        <p>I also bring a University of Toronto Honours BSc in Neuroscience, Psychology &amp; Sociology, and a full-stack web development bootcamp (Ruby on Rails, JavaScript, SQL) — which is how I went from using AI tools to building agents and MCP integrations with them.</p>
+        <p>My background is years of operational work: business development and sales, order management at Microserve, and retail and logistics at a family-run Petro-Canada franchise. I know what repetitive work costs because I've done it — so I build the systems that remove it.</p>
+        <p>Add a University of Toronto Honours BSc in Neuroscience and a full-stack web development bootcamp (Ruby on Rails, JavaScript, SQL), and that's the path from using AI tools to building agents and MCP integrations with them.</p>
       </div>
       <div class="side">
         <h3>Background at a glance</h3>
         <ul>
           <li><strong>TrueNorth AI</strong> — Founder, Sep 2026–present</li>
           <li><strong>Microserve</strong> — Order Management Specialist; earlier, Deployment Coordinator</li>
-          <li><strong>Petro-Canada franchise</strong> — Operations Manager, 2016–2025</li>
+          <li><strong>Petro-Canada franchise</strong> — Retail &amp; Logistics Associate, 2016–2025</li>
           <li><strong>Spry Sales Videos</strong> — B2B sales &amp; internet marketing; closed deals</li>
           <li><strong>University of Toronto</strong> — Honours BSc, Neuroscience</li>
           <li><strong>General Assembly (Bitmaker)</strong> — Full-stack bootcamp</li>
@@ -459,10 +384,11 @@
 
     <div class="contact-band">
       <h2>Have a process that eats your week?</h2>
-      <p>If you're a small business with repetitive work — follow-ups, listings, applications, a website nobody (and no AI) can find — that's exactly what I build systems for. The fastest way to reach me is LinkedIn.</p>
+      <p>Follow-ups, listings, applications, a website nobody — and no AI — can find: that's exactly what I build systems for. Recruiters: my résumé is one click away.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/shumayelk" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
-        <a class="btn btn-ghost" href="https://marathonvanlue.com" target="_blank" rel="noopener">See the live client site ↗</a>
+        <a class="btn btn-primary" href="Shumayel-Khan-Resume.pdf" download>Download résumé (PDF)</a>
+        <a class="btn btn-ghost" href="mailto:kshumayel@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/shumayelk" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
       </div>
     </div>
   </section>
